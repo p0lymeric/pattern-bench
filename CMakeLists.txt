@@ -56,6 +56,7 @@ add_executable(${PROJECT_NAME}
     patterns/legacy_extras.cpp
     patterns/qis.cpp
     patterns/polymeric.cpp
+    patterns/polymeric_avx2.cpp
 )
 
 add_subdirectory(vendor EXCLUDE_FROM_ALL)
@@ -65,7 +66,9 @@ set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT $
 target_include_directories(${PROJECT_NAME} PRIVATE
     include
     vendor/pattern16/include
-    vendor/qis)
+    vendor/qis
+    vendor/polymeric
+)
 
 target_link_libraries(${PROJECT_NAME}
     mem fmt)
